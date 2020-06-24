@@ -86,6 +86,9 @@ To sample a scheduled/distributed program, prefix the runner command with ```tau
 
 Running the above commands will create one *trial* of the *experiment* (puhti-login2-astaroth-sample) with the *measure* (sample) you just ran.
 
+
+### Running a trial
+
 An example of a sampling run using SLURM is presented below. I haven't gotten batch-jobs to work yet, so use screen or tmux to keep the terminal alive and keep all the runs in one place.
 
 ```
@@ -189,15 +192,21 @@ Remember to set the compilers before you call project in CMake.
 
 ***
 
-Running a profile with source instrumentation
----------------------------------------------
+### Running a profile with source instrumentation
 
-TODO
+This works exactly like for [sampling](#running-a-trial)
+
+***
+
+Compiler instrumentation
+------------------------
+
+Same as source instrumentation, but can be finnicky.
 
 ***
 
 tmux is useful
---------------
+==============
 
 I like to ```ctrl-b + c``` to create new tmux windows for running multiple runs at a time.
 

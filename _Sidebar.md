@@ -7,8 +7,8 @@ Installation
 Collecting Data with tau commander
 ----------------------------------
 
- - [Sampling an application]()
- - [Source instrumentation]()
+ - [Sampling an application](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander#Sampling)
+ - [Source instrumentation](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander)
 
 Analysing Data
 --------------

@@ -76,5 +76,39 @@ Selected Experiment: puhti-login2-astaroth-sample
 Sampling
 --------
 
-Sampling is the default mode of tau commander (or the measurement of the default selected experiment), which needs no instrumentation. Tau will simply sample data from the hardware to figure out what the program is doing at what particular time. Sampling has the least overhead, and requires the least work to implement.
+Sampling is the default mode of tau commander (or the measurement of the default selected experiment), which needs no instrumentation. Tau will simply sample data from the hardware to figure out what the program is doing at what particular time. Sampling has the least overhead, and requires the least work to implement. This default experiment will only measure the wallclock time.
 
+To sample a locally run program, simply prefix whatever executable you are using with ```tau```.
+To sample a scheduled/distributed program, prefix the runner command with ```tau```.
+
+Running the above commands will create one *trial* of the *experiment* (puhti-login2-astaroth-sample) with the *measure* (sample) you just ran.
+
+An example of a sampling run using SLURM. I haven't gotten batch-jobs to work yet, so use screen or tmux to keep the terminal alive and keep all the runs in one place.
+
+```
+$tmux new-session -s tau_session
+$tau init --mpi T --cuda T
+...
+[lots of output]
+...
+$cd build                                           #or wherever your binaries are
+$tau srun -n 4 -N 1 ./binaryfile                    #Note that tau needs to see an executable file, so you need the ./
+```
+
+tmux is useful
+--------------
+
+I like to ```ctrl-b + c``` to create new tmux windows for running multiple runs at a time.
+
+e.g.
+
+```ctrl-b + c``` ```tau srun -n 8 -N 2 ./binaryfile```
+```ctrl-b + c``` ```tau srun -n 16 -N 4 ./binaryfile```
+```ctrl-b + c``` ```tau srun -n 32 -N 8 ./binaryfile```
+
+The results
+-----------
+
+The results of the trials will be recorded in .tau/[project]/[experiment]/[trial id]
+
+Trials will get consecutive numeric ids starting with 0.

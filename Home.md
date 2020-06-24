@@ -1,1 +1,1 @@
-Welcome to the Tau-docs wiki!
+This wiki documents how I installed Tau on CSC's puhti (puhti.csc.fi) for performance engineering purposes.

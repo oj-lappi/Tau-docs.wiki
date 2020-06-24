@@ -73,8 +73,11 @@ Example dashboard:
 Selected Experiment: puhti-login2-astaroth-sample
 ```
 
-Sampling
---------
+Running experiments
+===================
+
+Sampling a profile
+------------------
 
 Sampling is the default mode of tau commander (or the measurement of the default selected experiment), which needs no instrumentation. Tau will simply sample data from the hardware to figure out what the program is doing at what particular time. Sampling has the least overhead, and requires the least work to implement. This default experiment will only measure the wallclock time.
 
@@ -83,7 +86,7 @@ To sample a scheduled/distributed program, prefix the runner command with ```tau
 
 Running the above commands will create one *trial* of the *experiment* (puhti-login2-astaroth-sample) with the *measure* (sample) you just ran.
 
-An example of a sampling run using SLURM. I haven't gotten batch-jobs to work yet, so use screen or tmux to keep the terminal alive and keep all the runs in one place.
+An example of a sampling run using SLURM is presented below. I haven't gotten batch-jobs to work yet, so use screen or tmux to keep the terminal alive and keep all the runs in one place.
 
 ```
 $tmux new-session -s tau_session
@@ -94,6 +97,104 @@ $tau init --mpi T --cuda T
 $cd build                                           #or wherever your binaries are
 $tau srun -n 4 -N 1 ./binaryfile                    #Note that tau needs to see an executable file, so you need the ./
 ```
+
+Sampling a trace
+----------------
+
+Yet to try this-
+
+***
+
+Source instrumentation
+----------------------
+
+To collect data using source instrumentation, we need to change experiment and change the build process minimally.
+
+Just as before, if you haven't already, run ```tau init``` to create the project. If you've already run some samples, you can use the same project
+
+Now select the _source-inst_ experiment
+
+```
+tau select source-inst
+```
+
+What happens after this depends on your build process.
+
+Tau will instrument your source code using preprocessors to compilers. This happens either by using the tau cli as a wrapper, "tau gcc" or by using scripts like "tau_gcc" which do the wrapping if your build tool doesn't like a space in the compiler command.
+
+These wrappers are found in .tau/bin/<target>
+
+The <target> is automatically set to your computers name, but can be changed I believe when running ```tau init```.
+
+It is recommended yo set --disable-dependency-tracking in automake
+
+### No build process
+
+Simply prefix your compiler with tau, e.g. 
+```
+tau gcc main.c
+```
+
+### Make
+
+Change your compiler variables, e.g. 
+```
+$make CC="tau gcc" CXX="tau g++"
+```
+
+or change them in your makefile
+
+_makefile_
+```
+CC="tau gcc"
+```
+
+### automake
+
+Same as make
+
+```
+$./configure CC="tau gcc" CXX="tau g++"
+```
+
+### CMake
+
+Wrap your compilers by setting the CMAKE_<lang>_COMPILER variables, either:
+
+```
+$cmake -DCMAKE_C_COMPILER=../.tau/bin/puhti-login2/tau_gcc -DCMAKE_CXX_COMPILER=../.tau/bin/puhti-login2/tau_g++
+$make -j
+```
+
+or you can define an option TAU in your CMakeLists.txt and set it on
+
+```
+$cmake -DTAU=ON
+$make -j
+```
+
+_CMakeLists.txt_
+
+```
+option(TAU "Use tau wrappers to add instrumentation for performance measurements" OFF)
+IF (TAU)
+    message(STATUS "Using tau compiler wrappers")
+    find_program(CMAKE_C_COMPILER tau_gcc PATHS ${CMAKE_SOURCE_DIR}/.tau/bin/* REQUIRED)
+    find_program(CMAKE_CXX_COMPILER tau_g++ PATHS ${CMAKE_SOURCE_DIR}/.tau/bin/* REQUIRED)
+endif()
+project(astaroth C CXX CUDA)
+```
+
+Remember to set the compilers before you call project in CMake.
+
+***
+
+Running a profile with source instrumentation
+---------------------------------------------
+
+TODO
+
+***
 
 tmux is useful
 --------------
@@ -108,9 +209,13 @@ e.g.
 
 ```ctrl-b + c``` -> ```tau srun -n 32 -N 8 ./binaryfile```
 
+Move back and forth between tmux windows with ```ctrl-b + n``` and ```ctrl-b + p```.
+
 The results
 -----------
 
 The results of the trials will be recorded in .tau/[project]/[experiment]/[trial id]
 
 Trials will get consecutive numeric ids starting with 0.
+
+After the results are in, it is time to start analysing them. Move the files to your local machine and move over to "Analysing the results"

@@ -8,7 +8,7 @@ Collecting Data with tau commander
 ----------------------------------
 
  - [Sampling an application](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander#sampling-a-profile)
- - [Source instrumentation](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander)
+ - [Source instrumentation](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander#source-instrumentation)
 
 Analysing Data
 --------------

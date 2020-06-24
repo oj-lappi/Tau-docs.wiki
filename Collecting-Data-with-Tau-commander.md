@@ -102,9 +102,11 @@ I like to ```ctrl-b + c``` to create new tmux windows for running multiple runs 
 
 e.g.
 
-```ctrl-b + c``` ```tau srun -n 8 -N 2 ./binaryfile```
-```ctrl-b + c``` ```tau srun -n 16 -N 4 ./binaryfile```
-```ctrl-b + c``` ```tau srun -n 32 -N 8 ./binaryfile```
+```ctrl-b + c``` -> ```tau srun -n 8 -N 2 ./binaryfile```
+
+```ctrl-b + c``` -> ```tau srun -n 16 -N 4 ./binaryfile```
+
+```ctrl-b + c``` -> ```tau srun -n 32 -N 8 ./binaryfile```
 
 The results
 -----------

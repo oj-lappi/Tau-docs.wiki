@@ -37,6 +37,25 @@ The users manual can be found [here](https://www.cs.uoregon.edu/research/tau/doc
 
 As a new user, look at the video guides to test out some of the features of the program. The interface can be a little unintuitive. Most labels are right-clickable and will let you drill down into the nitty gritty. There are lots of tables, graphs, and visualizations to explore, and every one of them opens in a new window.
 
+### Creating views for perfexplorer
+
+If you want to use the same database for many runs, this is doable, but you will then have to organize your trials into _Views_.
+
+Views are user-defined groupings of trials, which can be created in ParaProf. 
+Views are defined by setting a number of filters.
+
+While you can do a lot of interesting things by using filters that apply to specific parameters in the trials, I find what I most often want to do is to group my trials by which program I'm running with a certain configuration of taudb and a certain state of the source code.
+The simplest way to define such a group is to:
+
+ - Name your trials with pre- or suffixes when loading them into taudb e.g. ```taudb_loadtrial -c astaroth_profiles -n baseline_bwtest_8_threads```
+ - In ParaProf, right-click your taudb config
+ - Select Add View
+ - Set a filter to the name (contains or begins with), e.g. ```name``` ```read as a string``` ```contains``` "baseline_bwtest"
+ - Click Save
+
+ParaProf and PerfExplorer don't refresh their view automatically, the easiest way to refresh (after adding trials or views) that I've found is to collapse and re-expand the taudb config node in the hierarchy ```(astaroth_profiles (jdbc:_YOUR_TAUDB_CONNECTION_HERE_)```. 
+  
+
 Jumpshot
 --------
 

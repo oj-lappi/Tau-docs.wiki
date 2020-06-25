@@ -14,5 +14,5 @@ Analysing Data
 --------------
 
  - ParaProf
- - Upshot
+ - Jumpshot
  - PerfExplorer

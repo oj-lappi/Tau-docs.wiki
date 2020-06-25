@@ -53,7 +53,9 @@ The simplest way to define such a group is to:
  - Set a filter to the name (contains or begins with), e.g. ```name``` ```read as a string``` ```contains``` "baseline_bwtest"
  - Click Save
 
-ParaProf and PerfExplorer don't refresh their view automatically, the easiest way to refresh (after adding trials or views) that I've found is to collapse and re-expand the taudb config node in the hierarchy ```(astaroth_profiles (jdbc:_YOUR_TAUDB_CONNECTION_HERE_)```. 
+ParaProf and PerfExplorer don't refresh their view automatically, the easiest way to refresh (after adding trials or views) that I've found is to collapse and re-expand the taudb config node in the hierarchy
+
+i.e. collapse/expand ```(astaroth_profiles (jdbc:_YOUR_TAUDB_CONNECTION_HERE_)```
   
 
 Jumpshot

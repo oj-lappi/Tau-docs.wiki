@@ -4,11 +4,16 @@ Installation
  - [Server](https://github.com/oj-lappi/Tau-docs/wiki/Install-serverside-tau)
  - [Desktop tools](https://github.com/oj-lappi/Tau-docs/wiki/Install-desktop-analysis-tools)
 
-Collecting Data with tau commander
+Collecting Data with TAU Commander
 ----------------------------------
 
  - [Sampling an application](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander#sampling-a-profile)
  - [Source instrumentation](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander#source-instrumentation)
+
+Choosing what and how to measure
+--------------------------------
+
+ - [Configuring tau commander](https://github.com/oj-lappi/Tau-docs/wiki/Configuring-TAU-Commander)
 
 Analyzing Data
 --------------

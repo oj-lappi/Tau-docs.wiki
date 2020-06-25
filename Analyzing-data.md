@@ -55,7 +55,7 @@ The simplest way to define such a group is to:
 
 ParaProf and PerfExplorer don't refresh their view automatically, the easiest way to refresh (after adding trials or views) that I've found is to collapse and re-expand the taudb config node in the hierarchy
 
-i.e. collapse/expand ```(astaroth_profiles (jdbc:_YOUR_TAUDB_CONNECTION_HERE_)```
+i.e. collapse/expand ```astaroth_profiles (jdbc:_YOUR_TAUDB_CONNECTION_HERE_)```
   
 
 Jumpshot

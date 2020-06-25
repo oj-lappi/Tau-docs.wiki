@@ -1,7 +1,7 @@
 This wiki documents how I installed Tau on CSC's puhti (puhti.csc.fi) for performance engineering purposes.
 
-A first date with TAU
----------------------
+An introduction to TAU
+----------------------
 
 Start with **Installation**:
 

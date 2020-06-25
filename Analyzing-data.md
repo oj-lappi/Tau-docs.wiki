@@ -35,6 +35,8 @@ ParaProf is a utility for analysing one profile at a time.
 
 The users manual can be found [here](https://www.cs.uoregon.edu/research/tau/docs/newguide/bk01pt02.html), and video guides can be found [here](https://www.cs.uoregon.edu/research/tau/docs.php)
 
+As a new user, look at the video guides to test out some of the features of the program. The interface can be a little unintuitive. Most labels are right-clickable and will let you drill down into the nitty gritty. There are lots of tables, graphs, and visualizations to explore, and every one of them opens in a new window.
+
 Jumpshot
 --------
 

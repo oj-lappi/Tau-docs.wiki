@@ -4,7 +4,9 @@ Say you have a treatment for your program and want to look at the performance im
 
 To compare these, create a new application by typing:
 
-`tau create application <name_of_treatment>`
+`tau application copy <name_of_treatment>`
+
+which will copy your configurations to a new "application".
 
 You can then switch context in tau to indicate that you are measuring this new treatment.
 

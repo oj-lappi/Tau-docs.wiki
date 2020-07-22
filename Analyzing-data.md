@@ -68,9 +68,19 @@ U of Oregon doesn't have a guide/manual for this tool.
 You will have to:
 
  - use the tau_treemerge.pl plumbing tool to combine the disparate *.trc and *.edf files into single tau.trc and tau.edf files
+ - use the tau_timecorrect plumbing tool to align the timelines that use different clocks on different nodes
  - use the tau2slog2 plumbing tool to convert the tau.edf and tau.trc files into an slog2 file
 
-[As described here]https://www.cs.uoregon.edu/research/tau/docs/newguide/bk01ch04s03.html
+This handy script can be used, just cd to the directory where your .edf and .trc files are first:
+
+```
+#!/bin/sh
+rm -f tau.trc tau.edf align.trc align.edf
+tau_treemerge.pl
+tau_timecorrect tau.trc tau.edf align.trc align.edf
+tau2slog2 align.trc align.edf -o tau.slog2
+```
+You can then look at the slog2 file with ```jumpshot tau.slog2```.
 
 PerfExplorer
 ------------

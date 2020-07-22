@@ -84,6 +84,9 @@ You can then look at the slog2 file with ```jumpshot tau.slog2```.
 
 NOTE: the tau_timecorrect utility is not built automatically, it depends on the TRACE macro being set in a makefile, I think you can configure this when building TAU, but I just make'd it myself.
 
+NOTE: tau_timecorrect will only order the events so that logical time is consistent with real time, they won't balance the gaps between ranks.
+So if you really want accurate time orders, you need to fix this yourself (set bandwidths between nodes to limit minimum message times).
+
 PerfExplorer
 ------------
 

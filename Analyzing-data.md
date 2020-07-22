@@ -82,6 +82,8 @@ tau2slog2 align.trc align.edf -o tau.slog2
 ```
 You can then look at the slog2 file with ```jumpshot tau.slog2```.
 
+NOTE: the tau_timecorrect utility is not built automatically, it depends on the TRACE macro being set in a makefile, I think you can configure this when building TAU, but I just make'd it myself.
+
 PerfExplorer
 ------------
 

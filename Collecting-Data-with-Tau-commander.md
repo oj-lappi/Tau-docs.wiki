@@ -73,8 +73,8 @@ Example dashboard:
 Selected Experiment: puhti-login2-astaroth-sample
 ```
 
-Running experiments
-===================
+Running experiments: Profiles
+=============================
 
 Sampling a profile
 ------------------
@@ -100,11 +100,6 @@ $tau init --mpi T --cuda T
 $cd build                                           #or wherever your binaries are
 $tau srun -n 4 -N 1 ./binaryfile                    #Note that tau needs to see an executable file, so you need the ./
 ```
-
-Sampling a trace
-----------------
-
-Yet to try this-
 
 ***
 
@@ -202,6 +197,63 @@ Compiler instrumentation
 ------------------------
 
 Same as source instrumentation, but can be finnicky.
+I have turned this off so far, some errors I'm getting are related to Fortran components requested by MPI settings ion CMake (which I'm not sure are necessary).
+
+***
+
+
+Running experiments: Traces
+===========================
+
+There are two types of traces one can run: otf2 and slog2.
+
+They are both open source formats that can be processed by other tools as well, but in general the format to tool mapping goes like:
+
+ - otf2 = Vampir
+ - slog2 = Jumpshot
+
+Vampirs licensing is proprietary and not gratis (and has to be downloaded separately), while Jumpshot is part of the tool package TAU gives you.
+
+
+A working trace (for astaroth) using slog2/Jumpshot
+---------------------------------------------------
+
+### slog2/Jumpshot
+
+Set the trace format to slog2 and turn off compiler instrumentation:
+
+```
+tau select measurement trace
+tau edit measurement trace --trace slog2
+tau edit measurement trace --compiler-inst never
+```
+
+Then run your build using the tau build wrappers.
+
+(For astaroth, I have added an option -DTAU to our CMakeLists.txt)
+
+```cmake -DTAU=ON ...<other opts>... && make -j```
+
+Then wrap your runner with tau:
+
+```
+tau srun -n 8 -N 2 ...<other settings>... ./program
+```
+
+If TAU likes you and the phase of the moon is right, you will get a message after the run has finished:
+
+```
+[TAU] Trial 0 produced 16 trace files.
+...
+[TAU] Experiment: <project>-<application>-<measurement>
+[TAU] Command: srun -n 8 -N 2 ...<other settings>... ./program
+[TAU] Current working directory: ...
+[TAU] Data size: 264.1MiB bytes
+[TAU] Elapsed seconds: 573.402123928
+```
+
+Now you can analyze the result using Jumpshot.
+You may need to postprocess the trace to get a good alignment in a distributed trace.
 
 ***
 

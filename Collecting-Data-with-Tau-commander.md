@@ -73,6 +73,17 @@ Example dashboard:
 Selected Experiment: puhti-login2-astaroth-sample
 ```
 
+The results
+-----------
+
+The results of the trials will be recorded in .tau/[project]/[experiment]/[trial id]
+
+Trials will get consecutive numeric ids starting with 0.
+
+After the results are in, it is time to start analysing them. Move the files to your local machine and move over to "Analysing the results"
+
+***
+
 Running experiments: Profiles
 =============================
 
@@ -273,12 +284,3 @@ e.g.
 ```ctrl-b + c``` -> ```tau srun -n 32 -N 8 ./binaryfile```
 
 Move back and forth between tmux windows with ```ctrl-b + n``` and ```ctrl-b + p```.
-
-The results
------------
-
-The results of the trials will be recorded in .tau/[project]/[experiment]/[trial id]
-
-Trials will get consecutive numeric ids starting with 0.
-
-After the results are in, it is time to start analysing them. Move the files to your local machine and move over to "Analysing the results"

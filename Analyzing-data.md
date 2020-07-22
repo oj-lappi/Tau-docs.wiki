@@ -65,7 +65,11 @@ Jumpshot is a utility for analysing traces (timeline data).
 
 U of Oregon doesn't have a guide/manual for this tool.
 
-You will have to use the tau_treemerge.pl plumbing tool to wrangle the data into shape before using Jumpshot.
+You will have to:
+
+ - use the tau_treemerge.pl plumbing tool to combine the disparate *.trc and *.edf files into single tau.trc and tau.edf files
+ - use the tau2slog2 plumbing tool to convert the tau.edf and tau.trc files into an slog2 file
+
 [As described here]https://www.cs.uoregon.edu/research/tau/docs/newguide/bk01ch04s03.html
 
 PerfExplorer

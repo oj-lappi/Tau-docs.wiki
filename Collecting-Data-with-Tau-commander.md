@@ -242,12 +242,14 @@ Then run your build using the tau build wrappers.
 
 (For astaroth, I have added an option -DTAU to our CMakeLists.txt)
 
-```cmake -DTAU=ON ...<other opts>... && make -j```
+```
+$cmake -DTAU=ON ...<other opts>... && make -j
+```
 
 Then wrap your runner with tau:
 
 ```
-tau srun -n 8 -N 2 ...<other settings>... ./program
+$tau srun -n 8 -N 2 ...<other settings>... ./program
 ```
 
 If TAU likes you and the phase of the moon is right, you will get a message after the run has finished:
@@ -263,7 +265,22 @@ If TAU likes you and the phase of the moon is right, you will get a message afte
 ```
 
 Now you can analyze the result using [Jumpshot](https://github.com/oj-lappi/Tau-docs/wiki/Analyzing-data#jumpshot).
-You may need to postprocess the trace to get a good alignment in a distributed trace.
+
+ - Copy the files over to your local machine (where you have TAU tools installed)
+ - Run the following to convert the disparate files into a single slog2 file:
+
+```
+$tau_treemerge.pl 
+$tau2slog2 tau.trc tau.edf -o tau.slog2 
+```
+
+Open the slog2 file with jumpshot
+
+```
+jumpshot tau.slog2
+```
+
+(You may also need to postprocess the trace to get decent realtime clock alignment in a distributed trace.)
 
 ***
 

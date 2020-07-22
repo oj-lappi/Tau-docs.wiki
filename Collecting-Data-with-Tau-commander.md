@@ -185,22 +185,21 @@ project(astaroth C CXX CUDA)
 
 Remember to set the compilers before you call project in CMake.
 
-***
-
 ### Running a profile with source instrumentation
 
 This works exactly like for [sampling](#running-a-trial)
 
 ***
 
-Compiler instrumentation
-------------------------
+Compiler instrumentation (not used yet)
+---------------------------------------
 
 Same as source instrumentation, but can be finnicky.
-I have turned this off so far, some errors I'm getting are related to Fortran components requested by MPI settings ion CMake (which I'm not sure are necessary).
+I have turned this off so far (```--compiler-inst never```) because of errors, some errors I'm getting are related to Fortran components requested by MPI settings ion CMake (which I'm not sure are necessary).
 
 ***
 
+***
 
 Running experiments: Traces
 ===========================
@@ -257,6 +256,9 @@ You may need to postprocess the trace to get a good alignment in a distributed t
 
 ***
 
+***
+
+***
 tmux is useful
 ==============
 

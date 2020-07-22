@@ -262,7 +262,7 @@ If TAU likes you and the phase of the moon is right, you will get a message afte
 [TAU] Elapsed seconds: 573.402123928
 ```
 
-Now you can analyze the result using Jumpshot.
+Now you can analyze the result using [Jumpshot](https://github.com/oj-lappi/Tau-docs/wiki/Analyzing-data#jumpshot).
 You may need to postprocess the trace to get a good alignment in a distributed trace.
 
 ***

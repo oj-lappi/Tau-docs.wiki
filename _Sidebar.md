@@ -11,7 +11,7 @@ Collecting Data with TAU Commander
    - [Sampling an application](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander#sampling-a-profile)
    - [Source instrumentation](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander#source-instrumentation)
  - Traces
-   - [Jumpshot](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander#slog2/jumpshot)
+   - [SLOG2/Jumpshot (Source instrumentation)](https://github.com/oj-lappi/Tau-docs/wiki/Collecting-Data-with-Tau-commander#slog2jumpshot)
 
 Choosing what and how to measure
 --------------------------------
